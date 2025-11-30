@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empire Tails | Premium Pet Shop NYC</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #2D3436; /* Slate Grey */
+            --accent-color: #FDCB6E; /* Taxi Yellow */
+            --light-bg: #F5F6FA;
+            --white: #ffffff;
+            --text-color: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #e6b345;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: #e6b345; /* Darker yellow for text */
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #e6b345;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(45, 52, 54, 0.7), rgba(45, 52, 54, 0.7)), url('https://placehold.co/1920x1080/2D3436/FFF?text=Happy+Dog+in+NYC');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- PRODUCTS SECTION --- */
+        .products {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .price {
+            color: #e6b345;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .testimonials .section-title {
+            color: var(--white);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .stars {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            padding: 5rem 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: var(--light-bg);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Hidden for simplicity in this demo */
+            .contact-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Empire<span>Tails</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact" class="btn btn-primary" style="color:var(--primary-color)">Book Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Big City Life for Little Paws</h1>
+            <p>New York City’s premier destination for organic nutrition, durable urban gear, and spa-level grooming.</p>
+            <a href="#products" class="btn btn-primary">Shop Supplies</a>
+            <a href="#contact" class="btn btn-outline">Visit Store</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">We make apartment living easier for you and your pet.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">🛁</div>
+                    <h3>SoHo Spa Grooming</h3>
+                    <p>From breed-specific cuts to hypoallergenic baths. We make your pup Central Park ready.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🚚</div>
+                    <h3>Same-Day Delivery</h3>
+                    <p>Free delivery to Manhattan & Brooklyn on orders over $50. No more hauling heavy bags.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🍎</div>
+                    <h3>Nutrition Consults</h3>
+                    <p>Confused about Raw vs Kibble? Book a 15-minute chat with our in-house experts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">City Essentials</h2>
+            <p class="section-subtitle">Curated gear for the New York lifestyle.</p>
+            
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://placehold.co/400x400/2D3436/FFF?text=Empire+Raincoat" alt="Raincoat" class="product-img">
+                    <div class="product-info">
+                        <h3>The Empire Raincoat</h3>
+                        <p>Water-resistant and reflective for night walks.</p>
+                        <span class="price">$35.00</span>
+                        <a href="#" class="btn btn-primary">Add to Cart</a>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://placehold.co/400x400/2D3436/FFF?text=Organic+Kibble" alt="Food" class="product-img">
+                    <div class="product-info">
+                        <h3>Urban Eater Organic</h3>
+                        <p>Grain-free nutrition for high energy city dogs.</p>
+                        <span class="price">$55.00</span>
+                        <a href="#" class="btn btn-primary">Add to Cart</a>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://placehold.co/400x400/2D3436/FFF?text=Tough+Toys" alt="Toys" class="product-img">
+                    <div class="product-info">
+                        <h3>Indestructible Ball</h3>
+                        <p>Silent squeaker suitable for apartments.</p>
+                        <span class="price">$18.00</span>
+                        <a href="#" class="btn btn-primary">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Validated by Locals</h2>
+            
+            <div class="testimonial-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"I used to dread buying dog food because of the haul back to my apartment. Empire Tails delivers right to my door in Chelsea within hours!"</p>
+                    <br>
+                    <strong>- Sarah J. (West Village)</strong>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The best grooming in NYC, hands down. They handled my anxious rescue dog with so much patience."</p>
+                    <br>
+                    <strong>- Mike T. (Williamsburg)</strong>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Finally, a store that sells toys that actually last! My Lab destroys everything, but their heavy-duty chew toys are legit."</p>
+                    <br>
+                    <strong>- Elena R. (Upper East Side)</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Info -->
+                <div class="contact-info">
+                    <h2>Visit Our Flagship</h2>
+                    <p>We love meeting new pets! Stop by for a treat.</p>
+                    <br>
+                    <div class="contact-item">
+                        <strong>📍 Address:</strong> &nbsp; 123 Broadway, SoHo, New York, NY 10012
+                    </div>
+                    <div class="contact-item">
+                        <strong>📞 Phone:</strong> &nbsp; (212) 555-0199
+                    </div>
+                    <div class="contact-item">
+                        <strong>📧 Email:</strong> &nbsp; hello@empiretails.nyc
+                    </div>
+                    <div class="contact-item">
+                        <strong>🕒 Hours:</strong> &nbsp; Mon-Sun: 9am - 8pm
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="How can we help you?" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Empire Tails NYC. Urban Living for the Modern Pet.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
